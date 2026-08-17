@@ -168,9 +168,13 @@ async def show_order_summary(message: Message, state: FSMContext):
         summary += f"\n🎟 **Chegirma:** -{discount:,.0f} so'm"
     summary += f"\n💵 **Jami summa:** **{final_total:,.0f} so'm**\n"
 
-    summary += f"\n🛵 **Turi:** {data.get('delivery_type', '').title()}"
-    summary += f"\n📍 **Manzil:** {data.get('address_text', 'Ko\'rsatilmagan')}"
-    summary += f"\n💳 **To'lov:** {data.get('payment_type', 'Naqd')}\n\n"
+    address_val = data.get("address_text", "Ko'rsatilmagan")
+    payment_val = data.get("payment_type", "Naqd")
+    delivery_val = data.get("delivery_type", "").title()
+
+    summary += f"\n🛵 **Turi:** {delivery_val}"
+    summary += f"\n📍 **Manzil:** {address_val}"
+    summary += f"\n💳 **To'lov:** {payment_val}\n\n"
     summary += "Buyurtmani tasdiqlaysizmi?"
 
     await message.answer(summary, parse_mode="Markdown", reply_markup=order_confirm_kb(), disable_web_page_preview=True)
@@ -224,10 +228,14 @@ async def handler_confirm_order_final(callback: CallbackQuery, state: FSMContext
     await callback.answer()
 
     # Notify Admins
+    user_name = user.get("full_name", "Mijoz") if user else "Mijoz"
+    user_phone = user.get("phone", "Noma'lum") if user else "Noma'lum"
+    user_username = callback.from_user.username or "username_yoq"
+
     admin_text = (
         f"📥 **YANGI BUYURTMA #{order_id}**\n\n"
-        f"👤 Mijoz: {user.get('full_name', 'Mijoz')} (@{callback.from_user.username or 'username_yoq'})\n"
-        f"📞 Tel: {user.get('phone', 'Noma\'lum')}\n\n"
+        f"👤 Mijoz: {user_name} (@{user_username})\n"
+        f"📞 Tel: {user_phone}\n\n"
         f"📋 **Tarkibi:**\n"
     )
     for item in cart_items:
