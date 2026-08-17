@@ -1,0 +1,17 @@
+[Unit]
+Description=AKA-UKA MARKET — Telegram Bot & Web Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/fastfood_bot
+ExecStart=/root/fastfood_bot/venv/bin/python run.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+EnvironmentFile=/root/fastfood_bot/.env
+
+[Install]
+WantedBy=multi-user.target

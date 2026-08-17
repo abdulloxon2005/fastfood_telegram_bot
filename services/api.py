@@ -1,5 +1,4 @@
 import aiohttp
-from config import API_URL
 from aiohttp import ClientConnectorError
 
 async def post(url, data, token=None):

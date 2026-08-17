@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: akauka_market
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./fastfood.db:/app/fastfood.db
+      - ./fastfood.db-wal:/app/fastfood.db-wal
+      - ./fastfood.db-shm:/app/fastfood.db-shm
+      - ./.env:/app/.env
+    env_file:
+      - .env
